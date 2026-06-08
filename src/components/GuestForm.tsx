@@ -21,7 +21,7 @@ export const GuestForm: React.FC<GuestFormProps> = ({ onGuestAdded }) => {
       await addDoc(collection(db, 'guests'), {
         name: name.trim(),
         whatsapp: whatsapp.trim(),
-        invitationLink: `https://wedding-adat-batak.vercel.app/?to=${name.trim().toLowerCase().replace(/\s+/g, '-')}`,
+        invitationLink: `https://wedding-adat-batak.vercel.app/?to=${name.trim().toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, '-')}`,
         createdAt: serverTimestamp(),
       });
       setName('');
